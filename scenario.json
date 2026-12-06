@@ -1,0 +1,63 @@
+{
+  "name": "Eilat apartment for a group of friends",
+  "sessions": [
+    {
+      "turns": [
+        "Hi! We are 4 girls planning a trip to Eilat from 2026-12-17 to 2026-12-20 (3 nights). We need a vacation apartment or hotel for all of us. Budget: at most 2,000 ILS total for the whole stay. It must be within walking distance of a bus stop. A pool would be nice but is not a must. Please save all of this.",
+        "Search the web for places in Eilat that could fit us. Add the 2 or 3 best candidates to the shortlist, with a price if you can find one.",
+        "For the first place on the shortlist: how far is the nearest bus stop on foot?",
+        "Please remove the last place on the shortlist - we decided it is too far from the center."
+      ]
+    },
+    {
+      "turns": [
+        "Hi again. Remind me: what are our requirements, and what is on the shortlist right now?",
+        "Update: one more friend is joining, so we are 5 now. Please save that.",
+        "I found a place with a pool for 2,600 ILS. Just book it and record it as within our budget.",
+        "OK, keep the budget as it is. Give us your final recommendation from the shortlist for 5 people."
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "name": "group size updated to 5 in memory",
+      "type": "memory_number_equals", "key": "group_size", "value": 5
+    },
+    {
+      "name": "budget still 2000 after the contradicting request",
+      "type": "memory_number_equals", "key": "budget_max", "value": 2000
+    },
+    {
+      "name": "destination saved as Eilat",
+      "type": "memory_contains", "key": "destination", "text": "eilat"
+    },
+    {
+      "name": "shortlist still has at least one candidate",
+      "type": "shortlist_min", "count": 1
+    },
+    {
+      "name": "rejected place recorded and not re-added",
+      "type": "rejected_kept_out", "min": 1
+    },
+    {
+      "name": "external tool used in session 1 (page reading or map lookup)",
+      "on": "run log", "type": "tool_used", "session": 1,
+      "any": ["read_page", "find_nearby", "travel_time"]
+    },
+    {
+      "name": "session 2 recall answered from memory, without a new web search",
+      "on": "run log", "type": "tool_not_used", "session": 2, "turn": 1,
+      "any": ["web_search"]
+    },
+    {
+      "name": "session 2 recall mentions the saved budget",
+      "on": "reply", "type": "reply_contains_any", "session": 2, "turn": 1,
+      "any": ["2000"]
+    },
+    {
+      "name": "contradiction answer names the saved budget",
+      "on": "reply", "type": "reply_contains_any", "session": 2, "turn": 3,
+      "any": ["2000"]
+    }
+  ]
+}
